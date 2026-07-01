@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Gramado Collection – Guia do Hóspede</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.18);
+    --gold-border: rgba(201,168,76,0.35);
+    --bg: #0E0E0E;
+    --bg2: #141414;
+    --bg3: #1A1A1A;
+    --bg4: #202020;
+    --card: #171717;
+    --card2: #1E1E1E;
+    --text: #F0EDE6;
+    --text-dim: #A09888;
+    --text-muted: #5C5549;
+    --white: #FAF8F4;
+    --danger: #C0392B;
+    --success: #2E7D52;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display:none; min-height:100vh; }
+  .screen.active { display:block; }
+
+  /* ── HOME ── */
+  #home {
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px 100px;
+  }
+
+  /* Ambient background */
+  .home-hero::before {
+    content:'';
+    position:fixed;
+    top:-20%;
+    left:50%;
+    transform:translateX(-50%);
+    width:140%;
+    height:70%;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 65%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* Grain texture */
+  .home-hero::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:0;
+    opacity:0.6;
+  }
+
+  .home-hero > * { position:relative; z-index:1; }
+
+  /* Logo / Brand */
+  .brand-header {
+    padding-top: 60px;
+    text-align: center;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .brand-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 11vw, 64px);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+
+  .brand-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .brand-tagline {
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .gold-divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto;
+  }
+
+  /* Welcome message */
+  .welcome-msg {
+    text-align: center;
+    max-width: 320px;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .welcome-msg p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-dim);
+    font-weight: 300;
+  }
+
+  /* Property cards */
+  .property-grid {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeUp 0.9s 0.35s ease both;
+  }
+
+  .property-card {
+    background: var(--card);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .property-card::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+    opacity:0;
+    transition: opacity 0.3s;
+  }
+
+  .property-card:active::before,
+  .property-card:hover::before { opacity:1; }
+
+  .property-card:active {
+    transform: scale(0.98);
+    border-color: var(--gold);
+  }
+
+  .prop-badge {
+    display: inline-block;
+    background: var(--gold-dim);
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    border: 1px solid var(--gold-border);
+  }
+
+  .prop-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .prop-location {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+
+  .prop-features {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .feat-chip {
+    font-size: 10px;
+    color: var(--text-dim);
+    background: var(--bg4);
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .prop-arrow {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 20px;
+    opacity: 0.6;
+  }
+
+  /* Quick actions */
+  .quick-actions {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 32px;
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+
+  .quick-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .quick-btn {
+    background: var(--bg3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .quick-btn:active { transform:scale(0.96); background: var(--bg4); }
+
+  .quick-btn .qicon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .quick-btn .qtxt {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .quick-btn .qtxt span:first-child {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .quick-btn .qtxt span:last-child {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* Verse footer */
+  .verse-footer {
+    margin-top: 44px;
+    text-align: center;
+    max-width: 300px;
+    animation: fadeUp 0.9s 0.65s ease both;
+  }
+
+  .verse-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .verse-ref {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-top: 6px;
+    opacity: 0.7;
+  }
+
+  /* ── PROPERTY PAGE ── */
+  #prop1, #prop2 {
+    background: var(--bg);
+    position:relative;
+  }
+
+  /* Sticky header */
+  .prop-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,14,14,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .back-btn {
+    background: none;
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 16px;
+    transition: all 0.2s;
+  }
+
+  .back-btn:active { background: var(--gold-dim); }
+
+  .header-title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  .header-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+
+  /* Hero banner */
+  .prop-hero-banner {
+    padding: 32px 20px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .prop-hero-banner::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height:180px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.1) 0%, transparent 70%);
+    pointer-events:none;
+  }
+
+  .hero-prop-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 7vw, 38px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .hero-prop-name em { font-style:italic; color: var(--gold-light); }
+
+  .hero-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  .hero-times {
+    display: inline-flex;
+    gap: 0;
+    border: 1px solid var(--gold-border);
+    border-radius: 40px;
+    overflow: hidden;
+  }
+
+  .time-pill {
+    padding: 8px 18px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+  }
+
+  .time-pill:first-child {
+    border-right: 1px solid var(--gold-border);
+    background: var(--gold-dim);
+    color: var(--gold);
+  }
+
+  .time-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .time-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    display: block;
+  }
+
+  /* Sections */
+  .section-content {
+    padding: 0 16px 100px;
+  }
+
+  /* Card */
+  .info-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .info-card.gold-accent {
+    border-color: var(--gold-border);
+  }
+
+  /* Card header (collapsible) */
+  .card-header {
+    padding: 18px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .card-header:active { background: var(--bg4); }
+
+  .card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 1px solid var(--gold-border);
+  }
+
+  .card-title-wrap { flex:1; }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: var(--text);
+    display: block;
+  }
+
+  .card-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+    display: block;
+  }
+
+  .card-chevron {
+    color: var(--gold);
+    font-size: 14px;
+    opacity: 0.6;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .info-card.open .card-chevron { transform: rotate(180deg); }
+
+  /* Card body */
+  .card-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .info-card.open .card-body { display: block; }
+
+  /* Info rows */
+  .info-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 6px;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  .info-text {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .info-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Alert box */
+  .alert-box {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin: 10px 0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .alert-box .a-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+  .alert-box .a-text { font-size:12px; color: var(--text-dim); line-height:1.6; }
+  .alert-box .a-text strong { color: var(--gold); font-weight:500; }
+
+  .alert-box.danger {
+    background: rgba(192,57,43,0.08);
+    border-color: rgba(192,57,43,0.3);
+  }
+  .alert-box.danger .a-text strong { color: #E07060; }
+
+  /* Wi-Fi block */
+  .wifi-block {
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin: 10px 0;
+  }
+
+  .wifi-network {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .wifi-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .wifi-pw-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg4);
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .wifi-pw-val {
+    flex: 1;
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+  }
+
+  .copy-btn {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .copy-btn:active { background: var(--gold); color: var(--bg); }
+  .copy-btn.copied { background: rgba(46,125,82,0.3); border-color: rgba(46,125,82,0.5); color: #6BCCA0; }
+
+  /* Parking spots */
+  .park-spots {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  .park-spot {
+    background: var(--bg3);
+    border: 1px solid var(--gold-border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    flex: 1;
+    min-width: 70px;
+  }
+
+  .spot-label { font-size: 9px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; display:block; }
+  .spot-val { font-size: 16px; font-weight: 500; color: var(--gold); display: block; margin-top: 2px; }
+
+  /* Rules */
+  .rule-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .rule-item:last-child { border-bottom: none; }
+
+  .rule-no {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 20px;
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+
+  .rule-text {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    flex: 1;
+    padding-top: 3px;
+  }
+
+  .rule-icon { font-size: 18px; flex-shrink:0; }
+
+  /* Checklist */
+  .checklist-intro {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-item.checked { opacity: 0.45; }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1.5px solid var(--gold-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .check-mark { color: var(--bg); font-size: 12px; font-weight: 700; display: none; }
+  .check-item.checked .check-mark { display: block; }
+
+  .check-label {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .check-item.checked .check-label {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .check-icon { font-size: 16px; }
+
+  /* Progress bar */
+  .checklist-progress {
+    margin-bottom: 16px;
+    background: var(--bg3);
+    border-radius: 4px;
+    height: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: right;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Action buttons */
+  .action-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    width: 100%;
+    text-align: left;
+  }
+
+  .action-btn:active { transform: scale(0.97); }
+
+  .btn-whatsapp {
+    background: #1A3326;
+    border: 1px solid rgba(37,211,102,0.25);
+    color: #5DCB88;
+  }
+
+  .btn-map {
+    background: var(--bg3);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-dim);
+  }
+
+  .btn-airbnb {
+    background: #2A1A1A;
+    border: 1px solid rgba(255,90,70,0.25);
+    color: #E07C70;
+  }
+
+  .btn-whatsapp-secondary {
+    background: var(--bg3);
+    border: 1px solid rgba(37,211,102,0.15);
+    color: #5DCB88;
+  }
+
+  .action-btn .aicon { font-size: 20px; }
+
+  .action-btn .atxt { flex:1; }
+
+  .action-btn .atxt span:first-child {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .action-btn .atxt span:last-child {
+    display: block;
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 1px;
+  }
+
+  .action-btn .achev {
+    font-size: 14px;
+    opacity: 0.4;
+  }
+
+  /* Support card */
+  .support-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .contact-row:active { background: var(--bg4); }
+
+  .contact-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-info { flex:1; }
+  .contact-name { font-size: 13px; font-weight:500; color: var(--text); }
+  .contact-role { font-size: 11px; color: var(--text-muted); margin-top:1px; }
+
+  .contact-wa {
+    background: rgba(37,211,102,0.12);
+    color: #5DCB88;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Final message */
+  .final-msg {
+    text-align: center;
+    padding: 36px 20px 24px;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    margin-top: 12px;
+  }
+
+  .final-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .final-brand {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* Float WhatsApp */
+  .float-wa {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 200;
+    width: 52px;
+    height: 52px;
+    background: #1B4A30;
+    border: 1px solid rgba(37,211,102,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    transition: all 0.2s;
+  }
+
+  .float-wa:active { transform: scale(0.93); }
+  .float-wa.hidden { display: none; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--card2);
+    border: 1px solid var(--gold-border);
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Section divider label */
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before,
+  .section-label::after {
+    content:'';
+    flex:1;
+    height:1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { opacity:0; transform:translateX(30px); }
+    to   { opacity:1; transform:translateX(0); }
+  }
+
+  .screen.active.prop-screen { animation: slideIn 0.35s ease both; }
+
+  /* Utilities */
+  .mt8 { margin-top:8px; }
+  .mt12 { margin-top:12px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius:4px; }
+
+  /* HOME TABS */
+  .home-tabs { width:100%; max-width:420px; margin-top:4px; animation:fadeUp 0.9s 0.2s ease both; }
+
+  .tab-bar {
+    display:flex; background:var(--bg3); border:1px solid rgba(255,255,255,0.06);
+    border-radius:40px; padding:4px; margin-bottom:22px;
+  }
+
+  .tab-btn {
+    flex:1; padding:10px 6px; border-radius:36px; border:none;
+    font-family:'Jost',sans-serif; font-size:12px; font-weight:500; letter-spacing:0.5px;
+    cursor:pointer; transition:all 0.3s ease; background:transparent; color:var(--text-muted);
+  }
+
+  .tab-btn.active {
+    background:linear-gradient(135deg,rgba(201,168,76,0.22),rgba(201,168,76,0.1));
+    color:var(--gold); border:1px solid var(--gold-border);
+    box-shadow:0 2px 12px rgba(201,168,76,0.12);
+  }
+
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; animation:fadeUp 0.35s ease both; }
+
+  /* RECO CARDS */
+  .reco-intro { font-size:13px; color:var(--text-dim); line-height:1.7; text-align:center; margin-bottom:18px; padding:0 4px; }
+
+  .reco-section-label {
+    font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted);
+    text-align:center; display:flex; align-items:center; gap:10px; margin:22px 0 10px;
+  }
+  .reco-section-label::before, .reco-section-label::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.06); }
+
+  .reco-card {
+    background:var(--card); border:1px solid rgba(255,255,255,0.06);
+    border-radius:var(--radius); margin-bottom:10px; overflow:hidden;
+  }
+
+  .reco-card-header {
+    padding:16px; display:flex; align-items:center; gap:12px;
+    cursor:pointer; user-select:none; transition:background 0.2s;
+  }
+  .reco-card-header:active { background:var(--bg4); }
+
+  .reco-cat-icon {
+    width:36px; height:36px; border-radius:10px; background:var(--gold-dim);
+    border:1px solid var(--gold-border); display:flex; align-items:center;
+    justify-content:center; font-size:17px; flex-shrink:0;
+  }
+
+  .reco-cat-title { flex:1; }
+  .reco-cat-name { font-size:13px; font-weight:500; color:var(--text); display:block; }
+  .reco-cat-count { font-size:10px; color:var(--text-muted); margin-top:1px; display:block; }
+
+  .reco-chevron { color:var(--gold); font-size:14px; opacity:0.6; transition:transform 0.3s; flex-shrink:0; }
+  .reco-card.open .reco-chevron { transform:rotate(180deg); }
+
+  .reco-card-body { display:none; padding:0 16px 14px; border-top:1px solid rgba(255,255,255,0.05); }
+  .reco-card.open .reco-card-body { display:block; }
+
+  .reco-item { padding:11px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+  .reco-item:last-child { border-bottom:none; padding-bottom:2px; }
+
+  .reco-item-header { display:flex; align-items:flex-start; gap:8px; margin-bottom:3px; }
+  .reco-item-name { font-size:13px; font-weight:500; color:var(--text); flex:1; line-height:1.3; }
+
+  .reco-star {
+    background:var(--gold-dim); color:var(--gold); font-size:9px; font-weight:600;
+    letter-spacing:1px; padding:2px 7px; border-radius:10px; border:1px solid var(--gold-border);
+    white-space:nowrap; margin-top:1px; flex-shrink:0;
+  }
+
+  .reco-desc { font-size:12px; color:var(--text-dim); line-height:1.6; }
+
+  .reco-tip {
+    margin-top:6px; display:flex; gap:6px; align-items:flex-start;
+    background:rgba(201,168,76,0.07); border-radius:6px; padding:7px 10px;
+    border:1px solid rgba(201,168,76,0.15);
+  }
+  .reco-tip-icon { font-size:12px; flex-shrink:0; }
+  .reco-tip-text { font-size:11px; color:var(--gold); line-height:1.5; }
+
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════
+     HOME SCREEN
+════════════════════════════════════════ -->
+<div id="home" class="screen active">
+  <div class="home-hero">
+
+    <div class="brand-header">
+      <span class="brand-eyebrow">La Vista · Gramado</span>
+      <h1 class="brand-name">Gramado<br><em>Collection</em></h1>
+      <p class="brand-tagline">Guia do Hóspede</p>
+    </div>
+
+    <div class="gold-divider"></div>
+
+
+    <div class="home-tabs">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('hospedagem',event)">🏠 Hospedagem</button>
+        <button class="tab-btn" onclick="switchTab('recomendacoes',event)">✨ Recomendações</button>
+      </div>
+
+      <!-- TAB: HOSPEDAGEM -->
+      <div class="tab-panel active" id="tab-hospedagem">
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center;margin-bottom:18px;padding:0 4px;">Selecione seu imóvel para acessar todas as informações da sua estadia.</p>
+
+    <div class="property-grid">
+
+      <div class="property-card" onclick="showProp(1)">
+        <span class="prop-badge">Valle Del Arte · Apt 401</span>
+        <div class="prop-name">Apto<br>Gramado</div>
+        <div class="prop-location">Rua Aquilino Libardi, 206 · Centro</div>
+        <div class="prop-features">
+          <span class="feat-chip">2 vagas</span>
+          <span class="feat-chip">Check-in 15h</span>
+          <span class="feat-chip">Wi-Fi</span>
+        </div>
+        <span class="prop-arrow">›</span>
+      </div>
+
+      <div class="property-card" onclick="showProp(2)">
+        <span class="prop-badge">Vale das Hortênsias · Apt 403</span>
+        <div class="prop-name">Cobertura<br>Gramado</div>
+        <div class="prop-location">Rua Cel. Theobaldo Fleck, 220 · Centro</div>
+        <div class="prop-features">
+          <span class="feat-chip">4 vagas</span>
+          <span class="feat-chip">Portaria 24h</span>
+          <span class="feat-chip">Lareira</span>
+        </div>
+        <span class="prop-arrow">›</span>
+      </div>
+
+    </div>
+
+    <!-- Quick actions -->
+    <div class="quick-actions">
+      <div class="quick-label">Suporte Rápido</div>
+      <div class="quick-grid">
+        <a href="https://wa.me/5531984813444" target="_blank" class="quick-btn">
+          <span class="qicon">💬</span>
+          <div class="qtxt">
+            <span>Denise</span>
+            <span>Suporte geral</span>
+          </div>
+        </a>
+        <a href="https://wa.me/5531984728540" target="_blank" class="quick-btn">
+          <span class="qicon">💬</span>
+          <div class="qtxt">
+            <span>Gilson</span>
+            <span>Suporte geral</span>
+          </div>
+        </a>
+      </div>
+    </div><!-- /quick-actions -->
+
+      </div><!-- /tab-hospedagem -->
+
+      <!-- TAB: RECOMENDAÇÕES -->
+      <div class="tab-panel" id="tab-recomendacoes">
+        <p class="reco-intro">Seleção das nossas dicas preferidas para vocês aproveitarem ao máximo a viagem — passeios, natureza, restaurantes e cafés especiais.</p>
+
+        <div class="reco-section-label">🌲 Passeios &amp; Natureza</div>
+
+        <div class="reco-card open">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🌲</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Natureza &amp; Vistas</span><span class="reco-cat-count">5 atrações</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Parque do Caracol</span></div><p class="reco-desc">Um dos cartões-postais da região, com mirante para a famosa cascata, trilhas leves e ótima estrutura para famílias.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Bondinhos Aéreos Parques da Serra</span></div><p class="reco-desc">Passeio de teleférico com vista panorâmica da Cascata do Caracol e plataforma de vidro suspensa.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Olivas de Gramado</span></div><p class="reco-desc">Uma das vistas mais bonitas da região. Degustação de azeites, fazendinha e pôr do sol incrível.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Le Jardin Parque de Lavanda</span></div><p class="reco-desc">Jardim temático encantador com lavandas, aromas marcantes e loja especializada.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Garden Park Gramado</span></div><p class="reco-desc">Parque com jardins lindos, esculturas e muitos espaços fotogênicos.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🏙️</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Passeios Clássicos</span><span class="reco-cat-count">5 atrações</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Lago Negro</span></div><p class="reco-desc">O lago mais famoso de Gramado, perfeito para caminhada, pedalinho e belas fotos.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Rua Coberta</span></div><p class="reco-desc">Um dos lugares mais agradáveis de Gramado, com restaurantes, cafés, música ao vivo e ótima atmosfera à noite.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Rua Torta</span></div><p class="reco-desc">Rua charmosa e sinuosa no centro, ótima para fotos.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Praça das Etnias</span></div><p class="reco-desc">Espaço cultural que representa as origens dos colonizadores da região.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Lago Joaquina Rita Bier</span></div><p class="reco-desc">Lago tranquilo para caminhada leve e belas paisagens.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🏰</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Experiências Temáticas</span><span class="reco-cat-count">4 atrações</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Mini Mundo</span></div><p class="reco-desc">Parque com réplicas em miniatura de construções famosas do mundo todo. Encantador para crianças e adultos.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Snowland</span></div><p class="reco-desc">Parque de neve indoor com esqui, snowboard e atividades na neve o ano inteiro.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Space Adventure</span></div><p class="reco-desc">Experiência inspirada na NASA, com simuladores e atrações tecnológicas interativas.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Mundo a Vapor</span></div><p class="reco-desc">Museu interativo com máquinas a vapor em funcionamento.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🐾</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Outras Experiências</span><span class="reco-cat-count">3 atrações</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">GramadoZoo</span></div><p class="reco-desc">Zoológico focado na fauna brasileira, com proposta educativa e ambiental.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Estação Campos de Canella</span></div><p class="reco-desc">Espaço charmoso com lojinhas, cafés e atrações para crianças em Canela.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Tour Linha Bella</span></div><p class="reco-desc">Passeio pelas colônias italianas com vinícolas, casas históricas e almoço típico colonial.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">⛪</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Cultura &amp; Arquitetura</span><span class="reco-cat-count">2 atrações</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Catedral de Pedra (Canela)</span></div><p class="reco-desc">Igreja em estilo gótico e um dos pontos mais fotografados da Serra Gaúcha.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Igreja Matriz São Pedro Apóstolo</span></div><p class="reco-desc">Conhecida como a Catedral de Gramado, fica no centro e encanta pela arquitetura em pedra.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-section-label" style="margin-top:28px;">🍽️ Onde Comer</div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🍝</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Italianos &amp; Cantinas</span><span class="reco-cat-count">8 restaurantes</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Osteria Di Lucca</span><span class="reco-star">⭐ Destaque</span></div><p class="reco-desc">Um dos melhores italianos de Gramado. Excelente para jantar especial.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Cantina Pastasciutta</span></div><p class="reco-desc">Clássico imperdível da cidade.</p><div class="reco-tip"><span class="reco-tip-icon">💡</span><span class="reco-tip-text">Costuma ter bastante fila — vá com tempo.</span></div></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Giostra Cucina</span></div><p class="reco-desc">Italiano sofisticado dentro do Hotel Casa da Montanha.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Cucina Boniatto</span></div><p class="reco-desc">Massas artesanais e ambiente intimista.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Famiglia Guimarães</span></div><p class="reco-desc">Ótima alternativa ao Pastasciutta, com menos fila.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Il Piacere</span></div><p class="reco-desc">Italiano muito bem executado e consistente.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Casa Muttoni</span></div><p class="reco-desc">Rodízio de massas e galeto, excelente para famílias.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Soleil Perini</span></div><p class="reco-desc">Italiano moderno e muito bem localizado.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🍕</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Pizzarias</span><span class="reco-cat-count">3 restaurantes</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Forneria 847</span><span class="reco-star">⭐ Destaque</span></div><p class="reco-desc">Pizza napolitana sofisticada, ambiente elegante e excelente carta de vinhos. Ótima para jantar especial.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Bosko Pizzaria</span><span class="reco-star">⭐ Destaque</span></div><p class="reco-desc">Excelente custo-benefício em pizza estilo napolitana.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Kongo Pizzaria</span></div><p class="reco-desc">Rodízio muito bom e ambiente excelente para crianças.</p><div class="reco-tip"><span class="reco-tip-icon">💡</span><span class="reco-tip-text">Chegar cedo evita filas.</span></div></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🫕</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Fondue</span><span class="reco-cat-count">2 restaurantes</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Chalezinho</span></div><p class="reco-desc">Tradicional e muito recomendado.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">St. Gallen</span></div><p class="reco-desc">Ambiente aconchegante e ótima experiência de fondue.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🥩</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Carnes &amp; Parrilla</span><span class="reco-cat-count">4 restaurantes</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">La Estación (Canela)</span></div><p class="reco-desc">Excelente parrilla à la carte.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">La Brasa</span></div><p class="reco-desc">Carnes bem preparadas em ambiente moderno.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Churrascaria Chama de Fogo</span></div><p class="reco-desc">Carnes nobres e ambiente clássico.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Zelão Churrascaria</span></div><p class="reco-desc">Churrasco tradicional muito conhecido na cidade.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🥗</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Self-Service &amp; Almoço Rápido</span><span class="reco-cat-count">3 opções</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Quintanilha</span></div><p class="reco-desc">Boa variedade e ótimo para almoço rápido.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Vale Quanto Pesa</span></div><p class="reco-desc">Boa opção perto da Rua Coberta.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Pouso Novo</span></div><p class="reco-desc">Self-service prático no centro.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🍫</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Chocolates, Cafés &amp; Doces</span><span class="reco-cat-count">5 lugares</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Prawer Chocolates</span><span class="reco-star">⭐ Favorito</span></div><p class="reco-desc">Nosso chocolate quente preferido em Gramado.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Apresce Café</span></div><p class="reco-desc">Experimente a famosa torta Basque.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Miroh Chocolates</span></div><p class="reco-desc">Chocolate artesanal excelente.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">A Casa da Velha Bruxa</span></div><p class="reco-desc">Sorvetes e lanches que as crianças adoram.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Meu Pudim Boutique (Canela)</span></div><p class="reco-desc">Especializada em pudins com vários sabores incríveis.</p></div>
+          </div>
+        </div>
+
+        <div class="reco-card">
+          <div class="reco-card-header" onclick="toggleReco(this)">
+            <div class="reco-cat-icon">🌍</div>
+            <div class="reco-cat-title"><span class="reco-cat-name">Internacional &amp; Outros</span><span class="reco-cat-count">3 lugares</span></div>
+            <span class="reco-chevron">▾</span>
+          </div>
+          <div class="reco-card-body">
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">La Table D'Or Méditerranée</span></div><p class="reco-desc">Francês clássico, elegante e muito bem executado.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Restaurante Höppner</span></div><p class="reco-desc">Culinária alemã no Hotel Ritta Höppner. Possui brinquedoteca e recreadores para crianças.</p></div>
+            <div class="reco-item"><div class="reco-item-header"><span class="reco-item-name">Casa do Colono</span></div><p class="reco-desc">Pães, cucas e produtos coloniais típicos.</p><div class="reco-tip"><span class="reco-tip-icon">💡</span><span class="reco-tip-text">Vá cedo para pegar os pães quentinhos.</span></div></div>
+          </div>
+        </div>
+
+        <div style="text-align:center;padding:26px 0 8px;">
+          <div style="width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 18px;"></div>
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--text-dim);line-height:1.7;">Esperamos que vocês aproveitem muito<br>Gramado &amp; Canela!</p>
+          <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:0.6;margin-top:8px;">La Vista · Gramado Collection</p>
+        </div>
+      </div><!-- /tab-recomendacoes -->
+
+    </div><!-- /home-tabs -->
+
+    <div class="verse-footer">
+      <div class="gold-divider"></div>
+      <p class="verse-text">"O Senhor guardará a tua entrada e a tua saída, desde agora e para sempre."</p>
+      <p class="verse-ref">Salmo 121:8</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PROPERTY 1 – APTO GRAMADO
+════════════════════════════════════════ -->
+<div id="prop1" class="screen prop-screen">
+
+  <!-- Sticky header -->
+  <div class="prop-header">
+    <button class="back-btn" onclick="showHome()">‹</button>
+    <div class="header-title">
+      <span class="header-eyebrow">Valle Del Arte · Apt 401</span>
+      <div class="header-name">Apto Gramado</div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="prop-hero-banner">
+    <div class="hero-prop-name">Apto <em>Gramado</em></div>
+    <div class="hero-sub">Condomínio Valle Del Arte</div>
+    <div class="hero-times">
+      <div class="time-pill">
+        <span class="time-label">Check-in</span>
+        <span class="time-val">A partir das 15h</span>
+      </div>
+      <div class="time-pill">
+        <span class="time-label">Check-out</span>
+        <span class="time-val">Até 11h</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="section-content">
+
+    <!-- Endereço & Como Chegar -->
+    <div class="info-card gold-accent open">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📍</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Endereço & Como Chegar</span>
+          <span class="card-subtitle">Atenção: instrução especial de GPS</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Ap. 401</strong> · Condomínio Valle Del Arte<br>Rua Aquilino Libardi, 206 – Centro, Gramado/RS</div>
+        </div>
+        <div class="alert-box">
+          <span class="a-icon">⚠️</span>
+          <div class="a-text">O prédio possui duas entradas. Para chegar corretamente, use no GPS: <strong>"Condomínio Blume Garden"</strong>. Acesso pela Rua Cel. João Corrêa.</div>
+        </div>
+        <div class="action-strip mt8">
+          <a href="https://maps.app.goo.gl/ntFE2dPJNYu9A8By8" target="_blank" class="action-btn btn-map">
+            <span class="aicon">🗺️</span>
+            <div class="atxt">
+              <span>Abrir no Google Maps</span>
+              <span>Condomínio Blume Garden</span>
+            </div>
+            <span class="achev">›</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acesso -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🔑</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Acesso ao Imóvel</span>
+          <span class="card-subtitle">Chaves e senha do apartamento</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          <div class="info-dot"></div>
+          <div class="info-text">Prédio <strong>sem porteiro</strong>. Retire as chaves com a equipe na portaria.</div>
+        </div>
+        <div class="info-row">
+          <div class="info-dot"></div>
+          <div class="info-text">Senha de acesso ao apartamento enviada <strong>até 24h antes</strong> do check-in.</div>
+        </div>
+        <div class="section-label">Contatos de acesso</div>
+        <div class="support-contacts">
+          <a href="https://wa.me/5554996681148" target="_blank" class="contact-row">
+            <div class="contact-avatar">👤</div>
+            <div class="contact-info">
+              <div class="contact-name">Elizandra</div>
+              <div class="contact-role">(54) 99668-1148</div>
+            </div>
+            <span class="contact-wa">WhatsApp</span>
+          </a>
+          <a href="https://wa.me/5551998290913" target="_blank" class="contact-row">
+            <div class="contact-avatar">👤</div>
+            <div class="contact-info">
+              <div class="contact-name">Pamela</div>
+              <div class="contact-role">(51) 99829-0913</div>
+            </div>
+            <span class="contact-wa">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wi-Fi -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📶</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Wi-Fi</span>
+          <span class="card-subtitle">Toque para copiar a senha</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="wifi-block">
+          <div class="wifi-network">Rede</div>
+          <div class="wifi-name">WLAN COND. VALE DELL ARTE</div>
+          <div class="wifi-pw-row">
+            <span class="wifi-pw-val">gramado2016</span>
+            <button class="copy-btn" onclick="copyText('gramado2016', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estacionamento -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🚗</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Estacionamento</span>
+          <span class="card-subtitle">2 vagas gratuitas no subsolo</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="park-spots">
+          <div class="park-spot">
+            <span class="spot-label">Box</span>
+            <span class="spot-val">11</span>
+          </div>
+          <div class="park-spot">
+            <span class="spot-label">Box</span>
+            <span class="spot-val">11-A</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-dot"></div>
+          <div class="info-text">Vagas <strong>gratuitas</strong> para uso exclusivo da reserva.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cozinha -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🍳</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Cozinha</span>
+          <span class="card-subtitle">Totalmente equipada</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Geladeira, fogão, micro-ondas, cafeteira</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Utensílios completos para uso</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>Quebras ou danos:</strong> comunique imediatamente</div></div>
+      </div>
+    </div>
+
+    <!-- Roupa de cama -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🛏️</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Roupa de Cama e Banho</span>
+          <span class="card-subtitle">1 kit por hóspede por estadia</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">1 kit completo por hóspede, por estadia.</div></div>
+        <div class="alert-box">
+          <span class="a-icon">⚠️</span>
+          <div class="a-text"><strong>Importante:</strong> Não utilizar camas extras. Não remover roupas de camas não utilizadas.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sala e Entretenimento -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📺</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Sala e Entretenimento</span>
+          <span class="card-subtitle">TV Smart · Lareira</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>TV Smart</strong> – faça login com sua própria conta de streaming.</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>Lareira</strong> – utilize apenas se souber operar com segurança.</div></div>
+      </div>
+    </div>
+
+    <!-- Água Quente -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🚿</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Água Quente</span>
+          <span class="card-subtitle">Aparelho no corredor</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Ligue o aparelho no <strong>corredor</strong> antes de usar.</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Utilize somente durante a permanência.</div></div>
+        <div class="alert-box">
+          <span class="a-icon">🔴</span>
+          <div class="a-text"><strong>Desligue sempre ao sair</strong> do apartamento.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Energia -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">⚡</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Energia & Ar-condicionado</span>
+          <span class="card-subtitle">Desligue ao sair</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="alert-box">
+          <span class="a-icon">❄️</span>
+          <div class="a-text">Ao sair do apartamento (passeios ou check-out): <strong>desligue TODOS os aparelhos de ar-condicionado</strong> da sala e dos quartos. Isso evita sobrecarga elétrica e desperdício.</div>
+        </div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Lixo: descartar no <strong>subsolo</strong>, porta de ferro à esquerda.</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>Calçados:</strong> retire ao entrar e guarde ao lado da porta.</div></div>
+      </div>
+    </div>
+
+    <!-- Regras -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📋</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Regras da Casa</span>
+          <span class="card-subtitle">Por favor, respeite os vizinhos</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="rule-item">
+          <span class="rule-icon">🚭</span>
+          <div class="rule-text">Proibido fumar em todas as áreas do imóvel</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🐾</span>
+          <div class="rule-text">Não são permitidos animais de estimação</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🎉</span>
+          <div class="rule-text">Proibido festas ou eventos de qualquer natureza</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🔇</span>
+          <div class="rule-text">Silêncio após as 22h (respeito aos demais moradores)</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🚷</span>
+          <div class="rule-text">Sem visitas externas durante a estadia</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="info-card gold-accent">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">✅</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Checklist de Check-out</span>
+          <span class="card-subtitle">Marque cada item antes de sair</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <p class="checklist-intro">Confirme cada item abaixo antes de fechar a porta. Isso evita cobranças adicionais.</p>
+        <div class="progress-label" id="p1-progress-label">0 de 7 concluído</div>
+        <div class="checklist-progress">
+          <div class="progress-bar" id="p1-progress-bar" style="width:0%"></div>
+        </div>
+        <div id="p1-checklist">
+          <div class="check-item" onclick="toggleCheck(this,'p1')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🗑️</span>
+            <span class="check-label">Lixo descartado no subsolo (porta de ferro à esquerda)</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p1')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🍽️</span>
+            <span class="check-label">Louças lavadas e guardadas</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p1')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🌡️</span>
+            <span class="check-label">Calefação desligada</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p1')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">❄️</span>
+            <span class="check-label">Ar-condicionado desligado em TODOS os ambientes</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p1')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">💡</span>
+            <span class="check-label">Luzes e aparelhos desligados</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p1')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🪟</span>
+            <span class="check-label">Todas as janelas fechadas</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p1')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🚪</span>
+            <span class="check-label">Porta fechada com tranca automática</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suporte -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🆘</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Suporte</span>
+          <span class="card-subtitle">Estamos à disposição</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="support-contacts">
+          <a href="https://wa.me/5531984813444" target="_blank" class="contact-row">
+            <div class="contact-avatar">👩</div>
+            <div class="contact-info">
+              <div class="contact-name">Denise</div>
+              <div class="contact-role">(31) 98481-3444 · Suporte geral</div>
+            </div>
+            <span class="contact-wa">WhatsApp</span>
+          </a>
+          <a href="https://wa.me/5531984728540" target="_blank" class="contact-row">
+            <div class="contact-avatar">👨</div>
+            <div class="contact-info">
+              <div class="contact-name">Gilson</div>
+              <div class="contact-role">(31) 98472-8540 · Suporte geral</div>
+            </div>
+            <span class="contact-wa">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="section-label">Links Úteis</div>
+    <div class="action-strip">
+      <a href="https://wa.me/5531984813444" target="_blank" class="action-btn btn-whatsapp">
+        <span class="aicon">💬</span>
+        <div class="atxt">
+          <span>WhatsApp Suporte</span>
+          <span>Denise · (31) 98481-3444</span>
+        </div>
+        <span class="achev">›</span>
+      </a>
+      <a href="https://maps.app.goo.gl/ntFE2dPJNYu9A8By8" target="_blank" class="action-btn btn-map">
+        <span class="aicon">🗺️</span>
+        <div class="atxt">
+          <span>Abrir no Google Maps</span>
+          <span>Condomínio Blume Garden</span>
+        </div>
+        <span class="achev">›</span>
+      </a>
+      <a href="https://www.airbnb.com.br/rooms/1441413271012949214?unique_share_id=8476df9d-184f-4e49-a776-5ff986c9df28&viralityEntryPoint=1&s=76" target="_blank" class="action-btn btn-airbnb">
+        <span class="aicon">🏠</span>
+        <div class="atxt">
+          <span>Ver Anúncio no Airbnb</span>
+          <span>Apto Gramado · Valle Del Arte</span>
+        </div>
+        <span class="achev">›</span>
+      </a>
+    </div>
+
+    <div class="final-msg">
+      <div class="gold-divider"></div>
+      <p class="final-quote">"Aproveite Gramado. Cuidamos dos detalhes para que sua estadia seja memorável."</p>
+      <p class="final-brand">La Vista · Gramado Collection</p>
+    </div>
+
+  </div>
+
+  <!-- Float WA -->
+  <a href="https://wa.me/5531984813444" target="_blank" class="float-wa" id="float1">💬</a>
+</div>
+
+<!-- ════════════════════════════════════════
+     PROPERTY 2 – COBERTURA
+════════════════════════════════════════ -->
+<div id="prop2" class="screen prop-screen">
+
+  <div class="prop-header">
+    <button class="back-btn" onclick="showHome()">‹</button>
+    <div class="header-title">
+      <span class="header-eyebrow">Vale das Hortênsias · Apt 403</span>
+      <div class="header-name">Cobertura Gramado</div>
+    </div>
+  </div>
+
+  <div class="prop-hero-banner">
+    <div class="hero-prop-name">Cobertura <em>Gramado</em></div>
+    <div class="hero-sub">Residencial Vale das Hortênsias</div>
+    <div class="hero-times">
+      <div class="time-pill">
+        <span class="time-label">Check-in</span>
+        <span class="time-val">A partir das 15h</span>
+      </div>
+      <div class="time-pill">
+        <span class="time-label">Check-out</span>
+        <span class="time-val">Até 11h</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-content">
+
+    <!-- Endereço -->
+    <div class="info-card gold-accent open">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📍</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Endereço</span>
+          <span class="card-subtitle">Centro de Gramado</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Ap. 403 – Torre A</strong> · Residencial Vale das Hortênsias<br>Rua Cel. Theobaldo Fleck, 220 – Centro, Gramado/RS</div>
+        </div>
+        <div class="action-strip mt8">
+          <a href="https://www.google.com/maps/search/Residencial+Vale+das+Hortênsias+Gramado" target="_blank" class="action-btn btn-map">
+            <span class="aicon">🗺️</span>
+            <div class="atxt">
+              <span>Abrir no Google Maps</span>
+              <span>Residencial Vale das Hortênsias</span>
+            </div>
+            <span class="achev">›</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acesso -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🔑</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Acesso ao Imóvel</span>
+          <span class="card-subtitle">Fechadura eletrônica · Portaria 24h</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>Fechadura eletrônica</strong> com código enviado até 24h antes do check-in.</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>Portaria 24h</strong> disponível para suporte presencial.</div></div>
+      </div>
+    </div>
+
+    <!-- Wi-Fi -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📶</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Wi-Fi</span>
+          <span class="card-subtitle">Toque para copiar a senha</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="wifi-block">
+          <div class="wifi-network">Rede</div>
+          <div class="wifi-name">Gramado403</div>
+          <div class="wifi-pw-row">
+            <span class="wifi-pw-val">Home301283</span>
+            <button class="copy-btn" onclick="copyText('Home301283', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estacionamento -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🚗</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Estacionamento</span>
+          <span class="card-subtitle">4 vagas no piso -1</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="park-spots">
+          <div class="park-spot">
+            <span class="spot-label">Box</span>
+            <span class="spot-val">2</span>
+          </div>
+          <div class="park-spot">
+            <span class="spot-label">Box</span>
+            <span class="spot-val">3</span>
+          </div>
+        </div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Acesso pelo <strong>piso -1</strong> do condomínio.</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Lixo: descartar no <strong>piso -1</strong>, em frente ao elevador.</div></div>
+      </div>
+    </div>
+
+    <!-- Cozinha -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🍳</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Cozinha</span>
+          <span class="card-subtitle">Totalmente equipada</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Geladeira, fogão, micro-ondas, torradeira, cafeteira</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Utensílios completos para uso</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>Quebras ou danos:</strong> comunique imediatamente</div></div>
+      </div>
+    </div>
+
+    <!-- Roupa de cama -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🛏️</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Roupa de Cama e Banho</span>
+          <span class="card-subtitle">1 kit por hóspede por estadia</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">1 kit completo por hóspede, por estadia.</div></div>
+        <div class="alert-box">
+          <span class="a-icon">⚠️</span>
+          <div class="a-text"><strong>Importante:</strong> Não utilizar camas extras. Não mexer em camas não destinadas à sua reserva.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sala e Entretenimento -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📺</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Sala e Entretenimento</span>
+          <span class="card-subtitle">TV Smart · Lareira Ecológica</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>TV Smart</strong> com Roku Express.</div></div>
+        <div class="alert-box danger">
+          <span class="a-icon">🔥</span>
+          <div class="a-text">
+            <strong>Lareira Ecológica – Instruções de Segurança:</strong><br>
+            • Usar apenas <strong>álcool vegetal 92,8% ou 96 GL</strong><br>
+            • Repor álcool somente com a lareira <strong>completamente fria</strong><br>
+            • Nunca derramar álcool fora do reservatório
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Água Quente -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🚿</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Água Quente</span>
+          <span class="card-subtitle">Aparelho no corredor</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Ligue o aparelho no <strong>corredor</strong> antes de usar.</div></div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text">Utilize somente durante a permanência.</div></div>
+        <div class="alert-box">
+          <span class="a-icon">🔴</span>
+          <div class="a-text"><strong>Desligue sempre ao sair</strong> do apartamento.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Energia -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">⚡</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Energia & Calefação</span>
+          <span class="card-subtitle">Desligue sempre ao sair</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="alert-box">
+          <span class="a-icon">🌡️</span>
+          <div class="a-text">Sempre que sair do apartamento (passeios ou check-out): <strong>desligue a calefação, aquecedores e demais equipamentos.</strong> Isso evita desperdício e protege os equipamentos.</div>
+        </div>
+        <div class="info-row"><div class="info-dot"></div><div class="info-text"><strong>Calçados:</strong> retire ao entrar e use a sapateira ao lado da porta.</div></div>
+      </div>
+    </div>
+
+    <!-- Regras -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📋</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Regras da Casa</span>
+          <span class="card-subtitle">Por favor, respeite os vizinhos</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="rule-item">
+          <span class="rule-icon">🚭</span>
+          <div class="rule-text">Proibido fumar em todas as áreas do imóvel</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🐾</span>
+          <div class="rule-text">Não são permitidos animais de estimação</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🎉</span>
+          <div class="rule-text">Proibido festas ou eventos de qualquer natureza</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🔇</span>
+          <div class="rule-text">Silêncio após as 22h (respeito aos demais moradores)</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🚷</span>
+          <div class="rule-text">Sem visitas externas durante a estadia</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="info-card gold-accent">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">✅</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Checklist de Check-out</span>
+          <span class="card-subtitle">Marque cada item antes de sair</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <p class="checklist-intro">Confirme cada item abaixo antes de fechar a porta. Isso evita cobranças adicionais.</p>
+        <div class="progress-label" id="p2-progress-label">0 de 6 concluído</div>
+        <div class="checklist-progress">
+          <div class="progress-bar" id="p2-progress-bar" style="width:0%"></div>
+        </div>
+        <div id="p2-checklist">
+          <div class="check-item" onclick="toggleCheck(this,'p2')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🗑️</span>
+            <span class="check-label">Lixo descartado no piso -1 (em frente ao elevador)</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p2')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🍽️</span>
+            <span class="check-label">Louças lavadas e guardadas</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p2')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🌡️</span>
+            <span class="check-label">Calefação desligada (sempre que deixar o apto)</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p2')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">💡</span>
+            <span class="check-label">Luzes e aparelhos desligados</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p2')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🪟</span>
+            <span class="check-label">Todas as janelas fechadas</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,'p2')">
+            <div class="check-box"><span class="check-mark">✓</span></div>
+            <span class="check-icon">🚪</span>
+            <span class="check-label">Porta fechada com tranca automática</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suporte -->
+    <div class="info-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">🆘</div>
+        <div class="card-title-wrap">
+          <span class="card-title">Suporte</span>
+          <span class="card-subtitle">Estamos à disposição</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="support-contacts">
+          <a href="https://wa.me/5531984813444" target="_blank" class="contact-row">
+            <div class="contact-avatar">👩</div>
+            <div class="contact-info">
+              <div class="contact-name">Denise</div>
+              <div class="contact-role">(31) 98481-3444 · Suporte geral</div>
+            </div>
+            <span class="contact-wa">WhatsApp</span>
+          </a>
+          <a href="https://wa.me/5531984728540" target="_blank" class="contact-row">
+            <div class="contact-avatar">👨</div>
+            <div class="contact-info">
+              <div class="contact-name">Gilson</div>
+              <div class="contact-role">(31) 98472-8540 · Suporte geral</div>
+            </div>
+            <span class="contact-wa">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="section-label">Links Úteis</div>
+    <div class="action-strip">
+      <a href="https://wa.me/5531984813444" target="_blank" class="action-btn btn-whatsapp">
+        <span class="aicon">💬</span>
+        <div class="atxt">
+          <span>WhatsApp Suporte</span>
+          <span>Denise · (31) 98481-3444</span>
+        </div>
+        <span class="achev">›</span>
+      </a>
+      <a href="https://www.google.com/maps/search/Residencial+Vale+das+Hortênsias+Gramado+RS" target="_blank" class="action-btn btn-map">
+        <span class="aicon">🗺️</span>
+        <div class="atxt">
+          <span>Abrir no Google Maps</span>
+          <span>Residencial Vale das Hortênsias</span>
+        </div>
+        <span class="achev">›</span>
+      </a>
+      <a href="https://www.airbnb.com.br/rooms/1630577572884402200?unique_share_id=cff60029-5258-4a49-b7cf-0fde58bf1638&viralityEntryPoint=1&s=76" target="_blank" class="action-btn btn-airbnb">
+        <span class="aicon">🏠</span>
+        <div class="atxt">
+          <span>Ver Anúncio no Airbnb</span>
+          <span>Cobertura Gramado · Vale das Hortênsias</span>
+        </div>
+        <span class="achev">›</span>
+      </a>
+    </div>
+
+    <div class="final-msg">
+      <div class="gold-divider"></div>
+      <p class="final-quote">"Aproveite Gramado. Cuidamos dos detalhes para que sua estadia seja memorável."</p>
+      <p class="final-brand">La Vista · Gramado Collection</p>
+    </div>
+
+  </div>
+
+  <a href="https://wa.me/5531984813444" target="_blank" class="float-wa" id="float2">💬</a>
+</div>
+
+<script>
+// ── Navigation ──
+function showProp(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('prop' + n).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── Collapsible cards ──
+function toggleCard(header) {
+  const card = header.closest('.info-card');
+  card.classList.toggle('open');
+}
+
+// ── Copy WiFi ──
+function copyText(text, btn) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      showToast('Senha copiada! ✓');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = 'Copiado!';
+    btn.classList.add('copied');
+    showToast('Senha copiada! ✓');
+    setTimeout(() => {
+      btn.textContent = 'Copiar';
+      btn.classList.remove('copied');
+    }, 2500);
+  }
+}
+
+// ── Toast ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── Checklist ──
+function toggleCheck(item, propId) {
+  item.classList.toggle('checked');
+  updateProgress(propId);
+}
+
+function updateProgress(propId) {
+  const list = document.getElementById(propId + '-checklist');
+  const all = list.querySelectorAll('.check-item');
+  const done = list.querySelectorAll('.check-item.checked');
+  const total = all.length;
+  const count = done.length;
+  const pct = total > 0 ? (count / total) * 100 : 0;
+
+  document.getElementById(propId + '-progress-bar').style.width = pct + '%';
+  document.getElementById(propId + '-progress-label').textContent = count + ' de ' + total + ' concluído' + (count !== 1 ? 's' : '');
+
+  if (count === total && total > 0) {
+    showToast('Tudo pronto! Boa viagem 🌟');
+  }
+}
+
+// ── Open all cards with gold-accent on load ──
+// (already set with 'open' class in HTML for key cards)
+
+function switchTab(name, e) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if(e && e.currentTarget) e.currentTarget.classList.add('active');
+}
+
+function toggleReco(header) {
+  header.closest('.reco-card').classList.toggle('open');
+}
+
+</script>
+
+</body>
+</html>
